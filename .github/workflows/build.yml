@@ -23,8 +23,9 @@ jobs:
         run: |
           git clone --depth=1 https://github.com/openwrt/openwrt.git openwrt
           cd openwrt
-          ./scripts/feeds update -a
-          ./scripts/feeds install -a
+          ./scripts/feeds update packages luci
+          ./scripts/feeds install -a -p packages
+          ./scripts/feeds install -a -p luci
 
       - name: Configure DASAN H660GM-A (Airtel)
         working-directory: openwrt
@@ -59,10 +60,13 @@ jobs:
           CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
           EOF
           make defconfig
-          grep -q "^CONFIG_TARGET_econet_en7528_DEVICE_dasan_h660gm-a-airtel=y$" .config
-          grep -q "^CONFIG_PACKAGE_ksmbd-server=y$" .config
-          grep -q "^CONFIG_PACKAGE_minidlna=y$" .config
-          grep -q "^CONFIG_PACKAGE_kmod-fs-exfat=y$" .config
+          for sym in \
+            CONFIG_TARGET_econet_en7528_DEVICE_dasan_h660gm-a-airtel \
+            CONFIG_PACKAGE_ksmbd-server \
+            CONFIG_PACKAGE_minidlna \
+            CONFIG_PACKAGE_kmod-fs-exfat; do
+            grep "^${sym}=y$" .config || { echo "MISSING: ${sym}"; exit 1; }
+          done
 
       - name: Download sources and compile
         working-directory: openwrt
