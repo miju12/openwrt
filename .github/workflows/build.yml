@@ -35,9 +35,34 @@ jobs:
           CONFIG_TARGET_econet_en7528_DEVICE_dasan_h660gm-a-airtel=y
           CONFIG_TARGET_ROOTFS_INITRAMFS=y
           CONFIG_PACKAGE_luci=y
+
+          # USB storage & swap-friendly filesystems
+          CONFIG_PACKAGE_kmod-usb-storage=y
+          CONFIG_PACKAGE_kmod-usb-storage-uas=y
+          CONFIG_PACKAGE_kmod-fs-exfat=y
+          CONFIG_PACKAGE_kmod-fs-vfat=y
+          CONFIG_PACKAGE_kmod-fs-ntfs3=y
+          CONFIG_PACKAGE_kmod-nls-utf8=y
+          CONFIG_PACKAGE_kmod-nls-cp437=y
+          CONFIG_PACKAGE_kmod-nls-iso8859-1=y
+          CONFIG_PACKAGE_usbutils=y
+
+          # Lean media serving (in-kernel SMB3 + DLNA + LuCI)
+          CONFIG_PACKAGE_ksmbd-server=y
+          CONFIG_PACKAGE_luci-app-ksmbd=y
+          CONFIG_PACKAGE_minidlna=y
+          CONFIG_PACKAGE_luci-app-minidlna=y
+
+          # Phone/LTE USB tethering backup WAN
+          CONFIG_PACKAGE_kmod-usb-net-rndis=y
+          CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
+          CONFIG_PACKAGE_kmod-usb-net-cdc-ncm=y
           EOF
           make defconfig
           grep -q "^CONFIG_TARGET_econet_en7528_DEVICE_dasan_h660gm-a-airtel=y$" .config
+          grep -q "^CONFIG_PACKAGE_ksmbd-server=y$" .config
+          grep -q "^CONFIG_PACKAGE_minidlna=y$" .config
+          grep -q "^CONFIG_PACKAGE_kmod-fs-exfat=y$" .config
 
       - name: Download sources and compile
         working-directory: openwrt
