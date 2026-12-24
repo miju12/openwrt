@@ -48,12 +48,10 @@ jobs:
           CONFIG_PACKAGE_kmod-nls-iso8859-1=y
           CONFIG_PACKAGE_usbutils=y
 
-          # Lean media serving (in-kernel SMB3 + DLNA + LuCI)
+          # Lean media serving (in-kernel SMB3  + LuCI)
           CONFIG_PACKAGE_ksmbd-server=y
           CONFIG_PACKAGE_luci-app-ksmbd=y
-          CONFIG_PACKAGE_minidlna=y
-          CONFIG_PACKAGE_luci-app-minidlna=y
-
+         
           # Phone/LTE USB tethering backup WAN
           CONFIG_PACKAGE_kmod-usb-net-rndis=y
           CONFIG_PACKAGE_kmod-usb-net-cdc-ether=y
@@ -63,7 +61,6 @@ jobs:
           for sym in \
             CONFIG_TARGET_econet_en7528_DEVICE_dasan_h660gm-a-airtel \
             CONFIG_PACKAGE_ksmbd-server \
-            CONFIG_PACKAGE_minidlna \
             CONFIG_PACKAGE_kmod-fs-exfat; do
             grep "^${sym}=y$" .config || { echo "MISSING: ${sym}"; exit 1; }
           done
